@@ -15,7 +15,9 @@
       </p>
       <h3>BIP44 external change addresses</h3>
       <ul>
-        <li v-for="(address, index) in addresses" :key="index">m/44&rsquo;/145&rsquo;/0&rsquo;/0/{{index}}:{{address}}</li>
+        <li v-for="address in addresses" :key="address.path">
+          {{ address.path }}: {{ address.cashAddress }}
+        </li>
       </ul>
       <h3>Transaction raw hex</h3>
       <p>{{hex}}</p>
@@ -114,15 +116,19 @@ BITBOX.Address.utxo(cashAddress).then((result) => {
 
 let addresses = []
 for (let i = 0; i < 10; i++) {
-  let childNode = masterHDNode.derivePath(`m/44'/145'/0'/0/${i}`)
-  addresses.push(BITBOX.HDNode.toCashAddress(childNode))
+  let path = `m/44'/145'/0'/0/${i}`
+  let childNode = BITBOX.HDNode.derivePath(account, `0/${i}`)
+  addresses.push({
+    path: path,
+    cashAddress: BITBOX.HDNode.toCashAddress(childNode)
+  })
 }
 
 export default {
   name: 'BitBox',
   data () {
     return {
-      mnemonic: BITBOX.Mnemonic.generate(256),
+      mnemonic: mnemonic,
       lang: lang,
       addresses: addresses,
       hex: hex
