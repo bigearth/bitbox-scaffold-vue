@@ -122,7 +122,7 @@ export default {
   name: 'BitBox',
   data () {
     return {
-      mnemonic: BITBOX.Mnemonic.generate(256),
+      mnemonic: mnemonic,
       lang: lang,
       addresses: addresses,
       hex: hex
