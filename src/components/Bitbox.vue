@@ -15,7 +15,7 @@
       </p>
       <h3>BIP44 external change addresses</h3>
       <ul>
-        <li v-for="(address, index) in addresses" :key="index">m/44&rsquo;/145&rsquo;/0&rsquo;/0/{{index}}:{{address}}</li>
+        <li v-for="(address, index) in addresses" :key="index">m/44&rsquo;/145&rsquo;/0&rsquo;/0/{{index}}: {{address}}</li>
       </ul>
       <h3>Transaction raw hex</h3>
       <p>{{hex}}</p>
@@ -122,7 +122,7 @@ export default {
   name: 'BitBox',
   data () {
     return {
-      mnemonic: BITBOX.Mnemonic.generate(256),
+      mnemonic: mnemonic,
       lang: lang,
       addresses: addresses,
       hex: hex
