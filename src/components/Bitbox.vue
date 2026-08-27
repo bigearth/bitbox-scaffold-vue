@@ -114,7 +114,7 @@ BITBOX.Address.utxo(cashAddress).then((result) => {
 
 let addresses = []
 for (let i = 0; i < 10; i++) {
-  let childNode = masterHDNode.derivePath(`m/44'/145'/0'/0/${i}`)
+  let childNode = BITBOX.HDNode.derivePath(masterHDNode, `m/44'/145'/0'/0/${i}`)
   addresses.push(BITBOX.HDNode.toCashAddress(childNode))
 }
 
